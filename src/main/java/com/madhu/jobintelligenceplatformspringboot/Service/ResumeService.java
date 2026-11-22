@@ -1,5 +1,6 @@
 package com.madhu.jobintelligenceplatformspringboot.Service;
 
+import com.madhu.jobintelligenceplatformspringboot.DTOs.ATSResponseDTO;
 import com.madhu.jobintelligenceplatformspringboot.DTOs.JobMatchResponseDTO;
 import com.madhu.jobintelligenceplatformspringboot.Exception.InvalidResumeException;
 import org.apache.pdfbox.Loader;
@@ -19,9 +20,12 @@ public class ResumeService {
 
     private final SkillExtractor skillExtractor;
 
-    public ResumeService(SkillExtractor  skillExtractor, JobMatchService jobMatchService) {
+    private final ATSService atsService;
+
+    public ResumeService(SkillExtractor  skillExtractor, JobMatchService jobMatchService, ATSService atsService) {
         this.jobMatchService =jobMatchService;
         this.skillExtractor = skillExtractor;
+        this.atsService = atsService;
     }
 
     public String extractText(MultipartFile file) throws IOException {
@@ -51,6 +55,11 @@ public class ResumeService {
         List<String> resumeSkills = skillExtractor.extractSkills(text);
 
         return jobMatchService.matchAllJobs(resumeSkills);
+    }
+
+    public ATSResponseDTO checkATS(MultipartFile file) throws IOException {
+        String text = extractText(file);
+        return atsService.atsScore(text);
     }
 
 }

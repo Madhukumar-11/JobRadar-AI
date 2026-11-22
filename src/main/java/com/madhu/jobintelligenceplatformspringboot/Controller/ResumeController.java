@@ -1,5 +1,6 @@
 package com.madhu.jobintelligenceplatformspringboot.Controller;
 
+import com.madhu.jobintelligenceplatformspringboot.DTOs.ATSResponseDTO;
 import com.madhu.jobintelligenceplatformspringboot.DTOs.JobMatchResponseDTO;
 import com.madhu.jobintelligenceplatformspringboot.Service.JobMatchService;
 import com.madhu.jobintelligenceplatformspringboot.Service.ResumeService;
@@ -19,6 +20,11 @@ public class ResumeController {
     @PostMapping("upload")
     public List<JobMatchResponseDTO> upload(@RequestParam("file") MultipartFile file) throws IOException {
         return resumeService.analyzeResume(file);
+    }
+
+    @PostMapping("/ats-score")
+    public ATSResponseDTO atsScore(@RequestParam("file") MultipartFile file) throws IOException {
+        return resumeService.checkATS(file);
     }
 
 //    @GetMapping("/match")

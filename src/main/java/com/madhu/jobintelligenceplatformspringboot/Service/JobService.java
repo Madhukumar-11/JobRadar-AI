@@ -29,7 +29,7 @@ public class JobService {
     }
 
     public List<JobResponseDTO> getAllJobs(){
-        List<Job> jobs = jobRepository.findAll();
+        List<Job> jobs = jobRepository.findAllByOrderByIdAsc();
         return jobs.stream().map(this::convertToResponseDTO).toList();
     }
 
