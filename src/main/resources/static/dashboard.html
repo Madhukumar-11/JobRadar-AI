@@ -26,7 +26,26 @@
         <p id="status" class="msg"></p>
     </section>
     <div id="results" class="card"></div>
-    <h2>All jobs</h2><div id="jobs" class="job-list"></div>
+    <section class="job-search-section">
+        <div class="search-heading">
+            <h2>Explore Jobs</h2>
+            <p>Find opportunities matching your skills and interests.</p>
+        </div>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input
+                    type="text"
+                    id="jobSearch"
+                    placeholder="Search job title, company, location or skills..."
+                    autocomplete="off"
+            >
+            <button type="button" id="clearSearch">
+                Clear
+            </button>
+        </div>
+        <p id="searchCount" class="search-count"></p>
+        <div id="jobs" class="job-list"></div>
+    </section>
 </main>
 <script src="app.js"></script>
     <script>

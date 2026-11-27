@@ -28,10 +28,28 @@
         </div>
         <p class="note">Your resume is not stored.</p>
     </section>
-    <h2>All jobs</h2>
-    <div id="jobs" class="job-list"></div>
-</main>
+    <section class="job-search-section">
+        <div class="search-heading">
+            <h2>Explore Jobs</h2>
+            <p>Find opportunities matching your skills and interests.</p>
+        </div>
+        <div class="search-container">
 
+            <span class="search-icon">🔍</span>
+            <input
+                    type="text"
+                    id="jobSearch"
+                    placeholder="Search job title, company, location or skills..."
+                    autocomplete="off">
+            <button type="button" id="clearSearch">
+                Clear
+            </button>
+        </div>
+        <p id="searchCount" class="search-count"></p>
+        <div id="jobs" class="job-list"></div>
+    </section>
+
+</main>
 <div id="loginModal" class="modal">
     <div class="modal-box">
         <h2>Please log in or sign up</h2>

@@ -166,10 +166,78 @@ function jobCard(job, match) {
     return card;
 }
 
+
+// Store all jobs received from backend
+let allJobs = [];
+// Load all jobs
 async function loadJobs() {
     const box = document.getElementById('jobs');
-    const res = await fetch('/jobs');
-    if (!res.ok) { box.textContent = 'Could not load jobs.'; return; }
+
+    try {
+        const res = await fetch('/jobs');
+        if (!res.ok) {
+            box.textContent = 'Could not load jobs.';
+            return;
+        }
+        allJobs = await res.json();
+        // Display all jobs initially
+        renderJobs(allJobs);
+        // Enable search functionality
+        initializeJobSearch();
+    } catch (error) {
+        console.error('Error loading jobs:', error);
+        box.textContent = 'Something went wrong while loading jobs.';
+    }
+}
+
+// Display jobs dynamically
+function renderJobs(jobs) {
+    const box = document.getElementById('jobs');
     box.textContent = '';
-    for (const j of await res.json()) box.appendChild(jobCard(j));
+    if (jobs.length === 0) {
+        box.textContent = 'No jobs found matching your search.';
+        return;
+    }
+    for (const job of jobs) {
+        box.appendChild(jobCard(job));
+    }
+}
+
+// Search functionality
+function initializeJobSearch() {
+    const searchInput = document.getElementById('jobSearch');
+    const clearButton = document.getElementById('clearSearch');
+    const resultCount = document.getElementById('searchCount');
+    if (!searchInput) return;
+    function searchJobs() {
+        const keyword = searchInput.value
+            .trim()
+            .toLowerCase();
+        const filteredJobs = allJobs.filter(job => {
+            const searchableText = [
+                job.title,
+                job.company,
+                job.location,
+                job.experience,
+                job.salary,
+                job.description,
+                job.skills
+            ].filter(Boolean).join(' ').toLowerCase();
+            return searchableText.includes(keyword);
+        });
+        renderJobs(filteredJobs);
+        if (resultCount) {
+            resultCount.textContent =
+                `Showing ${filteredJobs.length} of ${allJobs.length} jobs`;
+        }
+    }
+    searchInput.addEventListener('input', searchJobs);
+    if (clearButton) {
+        clearButton.addEventListener('click', () => {
+            searchInput.value = '';
+            searchJobs();
+            searchInput.focus();
+        });
+    }
+    searchJobs();
 }
