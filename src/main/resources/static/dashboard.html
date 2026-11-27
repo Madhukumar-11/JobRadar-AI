@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<header class="topbar">
+    <div class="nav-left" id="userButtons">
+        <button class="btn" id="logout">Logout</button>
+    </div>
+</header>
+<main class="container">
+    <section class="hero">
+        <h1 class="brand-title">Job<span>Radar</span></h1>
+        <p>Upload a PDF, check your ATS score, and see your best matches.</p>
+    </section>
+    <section class="card">
+        <input type="file" id="resumeFile" accept=".pdf">
+        <div class="actions">
+            <button class="btn primary" id="atsBtn">Check ATS score</button>
+            <button class="btn primary" id="matchBtn">Get matched jobs</button>
+        </div>
+        <p class="note">Your resume is not stored.</p>
+        <p id="status" class="msg"></p>
+    </section>
+    <div id="results" class="card"></div>
+    <h2>All jobs</h2><div id="jobs" class="job-list"></div>
+</main>
+<script src="app.js"></script>
+    <script>
+        // Check if the user is logged in, if not redirect to login page
+        requireLogin();
+        //atsBtn function
+        document.getElementById('atsBtn').addEventListener('click', async () => {
+            const file = document.getElementById('resumeFile').files[0];
+            if (!file) {
+                setMsg(status, 'Please choose a PDF first.', 'error');
+                return;
+            }
+            const fd = new FormData();
+            fd.append('file', file);
+            setMsg(status, 'Analyzing your resume...', 'info');
+            setButtons(true);
+            try {
+                const res = await authFetch('/resume/ats-score', { method: 'POST', body: fd });
+                if (!res.ok) {
+                    setMsg(status, await res.text(), 'error');
+                    return;
+                }
+                showAts(await res.json());
+                setMsg(status, 'ATS analysis complete.', 'info');
+            } finally {
+                setButtons(false);
+            }
+        });
+        //matchBtn function
+        document.getElementById('matchBtn').addEventListener('click', async () => {
+            const file = document.getElementById('resumeFile').files[0];
+            if (!file) {
+                setMsg(status, 'Please choose a PDF first.', 'error');
+                return;
+            }
+            const fd = new FormData();
+            fd.append('file', file);
+            setMsg(status, 'AI finding matched jobs...', 'info');
+            setButtons(true);
+            try {
+                const res = await authFetch('/resume/upload', {
+                    method: 'POST', body: fd
+                });
+                if (!res.ok) {
+                    setMsg(status, await res.text(), 'error');
+                    return;
+                }
+                showMatches(await res.json());
+                setMsg(status, 'AI analysis complete.', 'info');
+            } finally {
+                setButtons(false);
+            }
+        });
+
+        //status and disable buttons function
+        const status = document.getElementById('status');
+        function setButtons(disabled) {
+            document.getElementById('atsBtn').disabled = disabled;
+            document.getElementById('matchBtn').disabled = disabled;
+        }
+
+        //results of atsBtn and matchBtn function
+        const resultsDiv = document.getElementById('results');
+        function showAts(data) {
+            resultsDiv.textContent = '';
+            const wrap = document.createElement('div'); wrap.className = 'score';
+            const badge = document.createElement('div');
+            badge.className = 'score-badge ' + (data.score >= 80 ? 'good' : data.score >= 60 ? 'ok' : 'low');
+            badge.textContent = data.score;
+            const t = document.createElement('h3'); t.textContent = 'Your ATS score (out of 100)';
+            wrap.append(badge, t);
+            resultsDiv.appendChild(wrap);
+            if (data.improvements.length === 0) {
+                const p = document.createElement('p'); p.textContent = 'Great resume! No improvements needed.';
+                resultsDiv.appendChild(p); return;
+            }
+            const h = document.createElement('h3'); h.textContent = 'How to improve';
+            const ul = document.createElement('ul'); ul.className = 'tips';
+            for (const tip of data.improvements) { const li = document.createElement('li'); li.textContent = tip; ul.appendChild(li); }
+            resultsDiv.append(h, ul);
+        }
+
+        function showMatches(list) {
+            resultsDiv.textContent = '';
+            if (list.length === 0) {
+                resultsDiv.textContent = 'No matched jobs found.';
+                return;
+            }else{
+                resultsDiv.textContent = `Found ${list.length} matched jobs.`;
+            }
+
+            // legend, shown once at the top
+            const legend = document.createElement('div'); legend.className = 'legend';
+            const g = document.createElement('span'); g.className = 'chip have'; g.textContent = 'Green: skills you have';
+            const r = document.createElement('span'); r.className = 'chip need'; r.textContent = 'Red: skills you are missing';
+            legend.append(g, r);
+            resultsDiv.appendChild(legend);
+            const grid = document.createElement('div');
+            grid.className = 'match-list';
+
+            for (const m of list) {
+                const card = document.createElement('div'); card.className = 'match-card';
+                const head = document.createElement('div'); head.className = 'match-head';
+                const h = document.createElement('h3'); h.textContent = `${m.job.title} at ${m.job.company}`;
+                const pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = m.matchScore + '% match';
+                head.append(h, pill);
+
+                const meta = document.createElement('p'); meta.className = 'meta';
+                meta.textContent = `Experience: ${m.job.experience ?? '-'} | Salary: ${m.job.salary ?? '-'}`;
+
+                card.append(head, meta);
+
+                // Apply button, right below the score
+                const url = m.job.applyUrl;
+                if (url && (url.startsWith('https://') || url.startsWith('http://'))) {
+                    const a = document.createElement('a');
+                    a.href = url; a.textContent = 'Apply'; a.className = 'btn primary apply';
+                    a.target = '_blank'; a.rel = 'noopener noreferrer';
+                    card.appendChild(a);
+                }
+
+                card.append(chips(m.matchingSkills, 'have'), chips(m.missingSkills, 'need'));
+                grid.appendChild(card);
+            }
+            resultsDiv.appendChild(grid);
+        }
+        loadJobs();
+    </script>
+</body>
+</html>

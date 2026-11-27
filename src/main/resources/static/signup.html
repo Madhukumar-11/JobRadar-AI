@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SignUp</title>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main class="auth-card">
+    <h1 class="brand-title">Job<span>Radar</span></h1>
+    <h2>Create an account</h2>
+    <form onsubmit="handleSignUp(event)">
+        <div class="field"><label for="username">Username</label><input id="username" type="text"></div>
+        <div class="field"><label for="confirm_username">Confirm Username</label><input id="confirm_username" type="text"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password"></div>
+        <div class="field"><label for="confirm_password">Confirm Password</label><input id="confirm_password" type="password"></div>
+
+        <button class="btn primary" type="submit">Sign Up</button>
+    </form>
+    <p id="message" class="msg"></p>
+    <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

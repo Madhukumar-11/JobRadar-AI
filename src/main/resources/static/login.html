@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main class="auth-card">
+    <h1 class="brand-title">Job<span>Radar</span></h1>
+    <h2>Welcome back</h2>
+    <form onsubmit="handleLogin(event)">
+        <div class="field"><label for="username">Username</label><input id="username" type="text"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password"></div>
+        <button class="btn primary" type="submit">Login</button>
+    </form>
+    <p id="message" class="msg"></p>
+    <p class="switch">New here? <a href="signup.html">Sign up</a></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

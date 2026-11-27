@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<header class="topbar">
+    <div class="nav-left" id="authButtons">
+        <a class="btn primary" href="login.html">Login</a>
+        <a class="btn" href="signup.html">Sign up</a>
+    </div>
+    <div class="nav-left" id="userButtons" hidden>
+        <button class="btn" id="logout">Logout</button>
+    </div>
+</header>
+<main class="container">
+    <section class="hero">
+        <h1 class="brand-title">Job<span>Radar</span></h1>
+        <p>Upload a PDF, check your ATS score, and see your best matches.</p>
+    </section>
+    <section class="card">
+        <input type="file" id="resumeFile" accept=".pdf">
+        <div class="actions">
+            <button class="btn primary" id="atsBtn">Check ATS score</button>
+            <button class="btn primary" id="matchBtn">Get matched jobs</button>
+        </div>
+        <p class="note">Your resume is not stored.</p>
+    </section>
+    <h2>All jobs</h2>
+    <div id="jobs" class="job-list"></div>
+</main>
+
+<div id="loginModal" class="modal">
+    <div class="modal-box">
+        <h2>Please log in or sign up</h2>
+        <p>You need an account to check your ATS score or find matched jobs.</p>
+        <div class="actions">
+            <a class="btn primary" href="login.html">Login</a>
+            <a class="btn" href="signup.html">Sign up</a>
+        </div>
+        <p><button class="btn" id="closeModal">Close</button></p>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+    const loggedIn = !!sessionStorage.getItem('token');
+    document.getElementById('authButtons').hidden = loggedIn;
+    document.getElementById('userButtons').hidden = !loggedIn;
+
+    const modal = document.getElementById('loginModal');
+    function gate() { if (loggedIn) location.href = 'dashboard.html'; else modal.classList.add('open'); }
+    document.getElementById('atsBtn').addEventListener('click', gate);
+    document.getElementById('matchBtn').addEventListener('click', gate);
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+    loadJobs();   // all jobs show by default, with no login
+</script>
+</body>
+</html>

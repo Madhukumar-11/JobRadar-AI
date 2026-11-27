@@ -53,7 +53,8 @@ public class SecurityConfig {
                     requestMatchers(HttpMethod.POST,"/jobs/**").hasRole("ADMIN").
                     requestMatchers(HttpMethod.PUT,"/jobs/**").hasRole("ADMIN").
                     requestMatchers(HttpMethod.DELETE,"/jobs/**").hasRole("ADMIN").
-
+                    requestMatchers("/", "/*.html", "/*.js", "/*.css").permitAll().
+                    requestMatchers("/error").permitAll().
                     // here below it tells other than above specified all requests are authenticated.
                     anyRequest().authenticated()).build();
         return securityFilterChain;

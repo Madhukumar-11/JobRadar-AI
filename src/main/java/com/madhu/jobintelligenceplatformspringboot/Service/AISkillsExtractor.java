@@ -52,7 +52,7 @@ public class AISkillsExtractor implements SkillExtractor{
                     });
         }catch (RuntimeException e){
             log.error("AI skill extraction failed", e);
-            throw new AIServiceException("AI Service is Unreachable. Try again later.");
+            throw new AIServiceException("AI Service is Unreachable. Try again later later after 3 minutes.");
         }
 
         return cleanSkills(result);
