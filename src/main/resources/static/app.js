@@ -159,10 +159,24 @@ function jobCard(job, match) {
     const url = job.applyUrl;
     if (url && (url.startsWith('https://') || url.startsWith('http://'))) {
         const a = el('a', 'btn primary', 'Apply');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.addEventListener('click', function(event) {
+            const token = sessionStorage.getItem('token');
+            if (!token) {
+                event.preventDefault();
+                const modal = document.getElementById('loginModal');
+                if (modal) {
+                    modal.classList.add('open');
+                } else {
+                    location.href = 'index.html';
+                }
+            }
+        });
         side.appendChild(a);
     }
-    card.appendChild(side);
+
     return card;
 }
 

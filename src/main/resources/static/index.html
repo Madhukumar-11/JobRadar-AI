@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head >
     <meta charset="UTF-8">
     <title>Home</title>
 </head>
@@ -69,11 +69,16 @@
     document.getElementById('userButtons').hidden = !loggedIn;
 
     const modal = document.getElementById('loginModal');
-    function gate() { if (loggedIn) location.href = 'dashboard.html'; else modal.classList.add('open'); }
+    function gate() {
+        if (loggedIn) location.href = 'dashboard.html';
+        else modal.classList.add('open');
+    }
     document.getElementById('atsBtn').addEventListener('click', gate);
     document.getElementById('matchBtn').addEventListener('click', gate);
     document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    modal.addEventListener('click', e => {
+        if (e.target === modal) modal.classList.remove('open');
+    });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
 
     loadJobs();   // all jobs show by default, with no login
