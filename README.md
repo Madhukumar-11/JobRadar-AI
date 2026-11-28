@@ -22,7 +22,7 @@ JobRadar is a Spring Boot application. It reads a resume, extracts the skills wi
 
 ## Architecture
 
-![JobRadar architecture diagram](docs/architecture.png)
+![JobRadar architecture diagram](docs/JobRadar_Architecture.png)
 
 *A browser calls the Spring Boot app through a JWT security filter, then controllers, services, and repositories. Services use PDFBox and the Gemini API to extract skills, and repositories read and write MySQL.*
 
