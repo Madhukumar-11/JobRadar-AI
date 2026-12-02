@@ -4,7 +4,7 @@
 
 JobRadar is a Spring Boot application. It reads a resume, extracts the skills with AI, ranks jobs by how well they match (showing the skills you have and the ones you are missing), and scores the resume against common ATS (Applicant Tracking System) checks.
 
-> **Live demo:** [jobradar-ai-production.up.railway.app](https://jobradar-ai-production.up.railway.app)
+> **Live demo:** [jobradar-ai-production.up.railway.app](https://jobradar-ai.up.railway.app)
 >
 > Deployed on [Railway](https://railway.com). Please try it with a **sample resume**, not one with your personal details. The AI part runs on a free tier, so it can be slow or briefly unavailable.
 
